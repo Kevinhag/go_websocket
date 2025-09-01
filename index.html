@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Teste Websocket</h1>
+    <button id="sendMessage">Enviar</button>
+    <script>
+        const socket = new WebSocket("ws://localhost:8000/ws");
+        socket.onmessage = function(event) {
+            console.log("Mensagem recebida:", event.data);
+        };
+        document.getElementById("sendMessage").onclick = function() {
+            const message = "e ai websocket";
+            socket.send(message);
+            console.log("Mensagem enviada:", message);
+        };
+    </script>
+</body>
+</html>
